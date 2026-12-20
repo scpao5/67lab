@@ -22,13 +22,18 @@ stonecutter {
     centralScript = "build.gradle.kts"
     kotlinController = true
     create(rootProject) {
-        fun mc(version: String, vararg loaders: String) {
-            for (loader in loaders) version("$version-$loader", version)
+        branch("common") {
+            versions("1.20.1", "1.21.1", "26.4.1")
         }
-        mc("1.20.1", "fabric", "forge", "neoforge")
-        mc("1.21.1", "fabric", "forge", "neoforge")
-        mc("26.4.1", "fabric", "forge", "neoforge")
-        vcsVersion = "1.21.1-fabric"
+        branch("fabric") {
+            versions("1.20.1", "1.21.1", "26.4.1")
+        }
+        branch("forge") {
+            versions("1.20.1", "1.21.1", "26.4.1")
+        }
+        branch("neoforge") {
+            versions("1.20.1", "1.21.1", "26.4.1")
+        }
     }
 }
 
