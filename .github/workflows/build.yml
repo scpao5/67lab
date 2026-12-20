@@ -1,0 +1,57 @@
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.branch }} ${{ matrix.mc }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Fabric (3 versions)
+          - { branch: fabric,   mc: "1.20.1", java: 17 }
+          - { branch: fabric,   mc: "1.21.1", java: 21 }
+          - { branch: fabric,   mc: "26.4.1", java: 25 }
+          # Forge (3 versions)
+          - { branch: forge,    mc: "1.20.1", java: 17 }
+          - { branch: forge,    mc: "1.21.1", java: 21, gradle: "8.14.3" }  # ForgeGradle 6 -> Gradle 8.x
+          - { branch: forge,    mc: "26.4.1", java: 25 }
+          # NeoForge (1.21.1 only: 1.20.1 EOL, 26.x beta-only)
+          - { branch: neoforge, mc: "1.21.1", java: 21 }
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK ${{ matrix.java }}
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+
+      - name: Switch Gradle wrapper to ${{ matrix.gradle }}
+        if: matrix.gradle != ''
+        run: |
+          sed -i "s|distributionUrl=.*|distributionUrl=https\\://services.gradle.org/distributions/gradle-${{ matrix.gradle }}-bin.zip|" gradle/wrapper/gradle-wrapper.properties
+          cat gradle/wrapper/gradle-wrapper.properties | grep distributionUrl
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build
+        run: ./gradlew :${{ matrix.branch }}:${{ matrix.mc }}:build --no-daemon --stacktrace
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: sslab-${{ matrix.branch }}-${{ matrix.mc }}
+          path: ${{ matrix.branch }}/versions/${{ matrix.mc }}/build/libs/*.jar
+          if-no-files-found: warn

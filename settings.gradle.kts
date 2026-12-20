@@ -22,17 +22,24 @@ stonecutter {
     centralScript = "build.gradle.kts"
     kotlinController = true
     create(rootProject) {
-        branch("common") {
-            versions("1.20.1", "1.21.1", "26.4.1")
-        }
-        branch("fabric") {
-            versions("1.20.1", "1.21.1", "26.4.1")
-        }
-        branch("forge") {
-            versions("1.20.1", "1.21.1", "26.4.1")
-        }
-        branch("neoforge") {
-            versions("1.20.1", "1.21.1", "26.4.1")
+        // Each loader branch carries the Minecraft versions it can actually target.
+        branch("common")   { versions("1.20.1", "1.21.1", "26.4.1") }
+        branch("fabric")   { versions("1.20.1", "1.21.1", "26.4.1") }
+        branch("forge")    { versions("1.20.1", "1.21.1", "26.4.1") }
+        branch("neoforge") { versions("1.21.1") }   // 1.20.1 is EOL; 26.x is beta-only for now
+
+        // Pick the right build script per loader + era.
+        //  1.x  era (1.20.1, 1.21.1): obfuscated -> remapping toolchain
+        //  26.x era (26.4.1):         unobfuscated -> no mappings
+        mapBuilds { branch, node ->
+            val v = node.version
+            val era = when {
+                v.startsWith("26.") -> "26"
+                // Forge 1.21.1 uses ForgeGradle 6 (needs Gradle 8.x in CI)
+                branch == "forge" && v == "1.21.1" -> "forge6"
+                else -> "legacy"
+            }
+            "$branch/build.$era.gradle.kts"
         }
     }
 }
