@@ -5,11 +5,7 @@ import com.sbby.sslab.block.BeakerBlockEntity
 import com.sbby.sslab.gui.BeakerMenu
 import com.sbby.sslab.registry.CommonRegistry
 import net.fabricmc.api.ModInitializer
-//? if >=26.1 {
-/*import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder
-*///?} else {
 import net.minecraft.world.level.block.entity.BlockEntityType
-//?}
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
@@ -67,8 +63,13 @@ object SslabMod : ModInitializer {
         CommonRegistry.items.beaker = beakerItem
 
         // Block entities
-        //? if >=26.1 {
-        /*val beakerBe = FabricBlockEntityTypeBuilder.create(
+        //? if >=26.4 {
+        /*val beakerBe = BlockEntityType(
+            { pos: net.minecraft.core.BlockPos, state: net.minecraft.world.level.block.state.BlockState -> BeakerBlockEntity(pos, state) },
+            setOf(beakerBlock),
+        )
+        *///?} else if >=26.1 {
+        /*val beakerBe = net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(
             { pos, state -> BeakerBlockEntity(pos, state) },
             beakerBlock,
         ).build()

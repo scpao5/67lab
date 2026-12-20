@@ -47,7 +47,11 @@ object ItemLiquidData {
     private fun readRaw(stack: ItemStack): String? {
         val data = stack.get(DataComponents.CUSTOM_DATA) ?: return null
         val tag = data.copyTag()
+        //? if >=26.4 {
+        /*return if (tag.contains(KEY)) tag.getStringOr(KEY, "") else null
+        *///?} else {
         return if (tag.contains(KEY)) tag.getString(KEY) else null
+        //?}
     }
     private fun writeRaw(stack: ItemStack, text: String) {
         CustomData.update(DataComponents.CUSTOM_DATA, stack) { tag -> tag.putString(KEY, text) }
