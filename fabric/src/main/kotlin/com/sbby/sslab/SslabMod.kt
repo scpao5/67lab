@@ -14,7 +14,11 @@ import net.minecraft.core.Registry
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceKey
+//? if >=1.21.11 {
+/*import net.minecraft.resources.Identifier
+*///?} else {
 import net.minecraft.resources.ResourceLocation
+//?}
 import net.minecraft.world.flag.FeatureFlags
 import net.minecraft.world.inventory.MenuType
 import net.minecraft.world.item.BlockItem
@@ -31,7 +35,11 @@ object SslabMod : ModInitializer {
 
     const val MOD_ID = "sslab"
 
+    //? if >=1.21.11 {
+    /*fun id(path: String): Identifier = Identifier.fromNamespaceAndPath(MOD_ID, path)
+    *///?} else {
     fun id(path: String): ResourceLocation = ResourceLocation.fromNamespaceAndPath(MOD_ID, path)
+    //?}
 
     override fun onInitialize() {
         registerContent()
