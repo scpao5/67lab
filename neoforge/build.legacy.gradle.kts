@@ -11,6 +11,21 @@ neoForge {
     version = neoVer
 }
 
+repositories {
+    maven("https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/") {
+        name = "GeckoLib"
+        content {
+            includeGroup("software.bernie.geckolib")
+        }
+    }
+}
+
+dependencies {
+    // GeckoLib 4 for 1.21.1 (NeoForge)
+    implementation("software.bernie.geckolib:geckolib-neoforge-1.21.1:4.9.6")
+    interfaceInjectionData("software.bernie.geckolib:geckolib-neoforge-1.21.1:4.9.6")
+}
+
 java { toolchain.languageVersion.set(JavaLanguageVersion.of(21)) }
 
 // Share the common branch sources (science engine, registries, etc.)

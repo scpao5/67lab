@@ -15,6 +15,16 @@ val flkVer = "1.14.4+kotlin.2.5.0"
 
 base { archivesName.set("sslab-fabric-$mcVer") }
 
+repositories {
+    maven("https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/") {
+        name = "GeckoLib"
+        content {
+            includeGroup("software.bernie.geckolib")
+            includeGroup("com.eliotlash.mclib")
+        }
+    }
+}
+
 dependencies {
     minecraft("com.mojang:minecraft:$mcVer")
     // Official Mojang names, matching Forge/NeoForge and 26.x -> one codebase for all.
@@ -22,7 +32,11 @@ dependencies {
     modImplementation("net.fabricmc:fabric-loader:$loaderVer")
     modImplementation("net.fabricmc.fabric-api:fabric-api:$fabricApiVer")
     implementation("net.fabricmc:fabric-language-kotlin:$flkVer")
+    // GeckoLib 4 (1.20.1 -> 4.8.6, 1.21.1 -> 4.9.6)
+    modImplementation("software.bernie.geckolib:geckolib-fabric-$mcVer:${geckolib4Ver(mcVer)}")
 }
+
+fun geckolib4Ver(v: String): String = if (v == "1.20.1") "4.8.6" else "4.9.6"
 
 java { toolchain.languageVersion.set(JavaLanguageVersion.of(javaVer)) }
 

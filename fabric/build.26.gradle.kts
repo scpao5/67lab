@@ -11,12 +11,23 @@ val flkVer = "1.14.4+kotlin.2.5.0"
 
 base { archivesName.set("sslab-fabric-$mcVer") }
 
+repositories {
+    maven("https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/") {
+        name = "GeckoLib"
+        content {
+            includeGroup("com.geckolib")
+        }
+    }
+}
+
 dependencies {
     minecraft("com.mojang:minecraft:$mcVer")
     // 26.1+ ships unobfuscated -> no mappings line
     implementation("net.fabricmc:fabric-loader:$loaderVer")
     implementation("net.fabricmc.fabric-api:fabric-api:$fabricApiVer")
     implementation("net.fabricmc:fabric-language-kotlin:$flkVer")
+    // GeckoLib 5 (26.4 -> 5.6)
+    implementation("com.geckolib:geckolib-fabric-$mcVer:5.6")
 }
 
 java { toolchain.languageVersion.set(JavaLanguageVersion.of(25)) }

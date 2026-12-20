@@ -17,6 +17,12 @@ object SslabNeoForgeClient {
 
     @JvmStatic
     @SubscribeEvent
+    fun registerRenderers(event: net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers) {
+        event.registerBlockEntityRenderer(SslabNeoForge.BlockEntities.BEAKER.get()) { BeakerGeoRenderer() }
+    }
+
+    @JvmStatic
+    @SubscribeEvent
     fun registerScreens(event: RegisterMenuScreensEvent) {
         event.register(SslabNeoForge.Menus.BEAKER.get()) { menu, inv, title ->
             val screen = BeakerScreen(menu as BeakerMenu, inv, title)

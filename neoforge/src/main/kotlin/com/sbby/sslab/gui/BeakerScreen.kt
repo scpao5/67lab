@@ -76,6 +76,8 @@ class BeakerScreen(
         val cur = menu.data.get(0)
         val cap = menu.data.get(1)
         graphics.text(font, "Beaker: $cur / $cap mL", leftPos, topPos - 12, 0xFFFFFF)
+        val sub = BeakerContainerData.substanceForIndex(menu.data.get(2))
+        if (sub != null) FormulaPainter.draw(graphics, font, sub.formula, leftPos + 130, topPos - 12, 0x55FF55)
     }
 
     *///?} else {
@@ -84,6 +86,8 @@ class BeakerScreen(
         val cur = menu.data.get(0)
         val cap = menu.data.get(1)
         graphics.drawString(font, "Beaker: $cur / $cap mL", leftPos, topPos - 12, 0xFFFFFF)
+        val sub = BeakerContainerData.substanceForIndex(menu.data.get(2))
+        if (sub != null) FormulaPainter.draw(graphics, font, sub.formula, leftPos + 130, topPos - 12, 0x55FF55)
     }
 
     override fun renderBg(graphics: net.minecraft.client.gui.GuiGraphics, partialTick: Float, mouseX: Int, mouseY: Int) {

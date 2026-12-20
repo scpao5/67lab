@@ -6,6 +6,13 @@ import com.sbby.sslab.net.SslabFabricNet
 import com.sbby.sslab.registry.CommonRegistry
 import net.fabricmc.api.ClientModInitializer
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking
+import com.sbby.sslab.block.BeakerBlockEntity
+//? if <26.4 {
+import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry
+//?} else {
+/*import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState
+*///?}
 //? if >=26.4 {
 /*import net.minecraft.client.gui.screens.MenuScreens
 import net.minecraft.core.Registry
@@ -52,6 +59,21 @@ object SslabClient : ClientModInitializer {
                 //?}
             }
             screen
+        }
+        //?}
+
+        // 3D renderer (GeckoLib)
+        //? if >=26.4 {
+        /*Registry.register(
+            BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+            Identifier.fromNamespaceAndPath("sslab", "beaker"),
+            BlockEntityRendererProvider<BeakerBlockEntity, BlockEntityRenderState> { ctx ->
+                BeakerGeoRenderer(ctx)
+            }
+        )
+        *///?} else {
+        BlockEntityRendererRegistry.register(CommonRegistry.blockEntities.beaker) { ctx ->
+            BeakerGeoRenderer()
         }
         //?}
     }

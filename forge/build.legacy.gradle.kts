@@ -11,6 +11,22 @@ legacyForge {
     version = forgeVer
 }
 
+repositories {
+    maven("https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/") {
+        name = "GeckoLib"
+        content {
+            includeGroupByRegex("software\\.bernie.*")
+            includeGroup("com.eliotlash.mclib")
+        }
+    }
+}
+
+dependencies {
+    // GeckoLib 4 for 1.20.1
+    modImplementation("software.bernie.geckolib:geckolib-forge-1.20.1:4.8.6")
+    implementation("com.eliotlash.mclib:mclib:20")
+}
+
 java { toolchain.languageVersion.set(JavaLanguageVersion.of(17)) }
 
 // Share the common branch sources (science engine, registries, etc.)

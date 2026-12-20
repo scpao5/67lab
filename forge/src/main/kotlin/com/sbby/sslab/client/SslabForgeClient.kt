@@ -25,6 +25,12 @@ object SslabForgeClient {
 
     @JvmStatic
     @SubscribeEvent
+    fun registerRenderers(event: net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers) {
+        event.registerBlockEntityRenderer(SslabForge.BlockEntities.BEAKER.get()) { BeakerGeoRenderer() }
+    }
+
+    @JvmStatic
+    @SubscribeEvent
     fun onClientSetup(event: FMLClientSetupEvent) {
         event.enqueueWork {
             MenuScreens.register(SslabForge.Menus.BEAKER.get()) { menu, inv, title ->
@@ -54,6 +60,15 @@ object SslabForgeClient {
                     com.sbby.sslab.net.SslabForgeNet.sendPour(slot, amount)
                 }
                 screen
+            }
+        )
+        Registry.register(
+            BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+            Identifier.fromNamespaceAndPath("sslab", "beaker"),
+            net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<
+                com.sbby.sslab.block.BeakerBlockEntity,
+                net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState> { ctx ->
+                BeakerGeoRenderer(ctx)
             }
         )
     }

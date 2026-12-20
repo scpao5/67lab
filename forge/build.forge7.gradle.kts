@@ -20,8 +20,19 @@ repositories {
     mavenCentral()
 }
 
+repositories {
+    maven("https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/") {
+        name = "GeckoLib"
+        content {
+            includeGroup("software.bernie.geckolib")
+        }
+    }
+}
+
 dependencies {
     implementation(minecraft.dependency("net.minecraftforge:forge:$mcVer-$forgeVer"))
+    // GeckoLib 4 for 1.21.1
+    implementation(minecraft.dependency("software.bernie.geckolib:geckolib-forge-1.21.1:4.9.6"))
 }
 
 java { toolchain.languageVersion.set(JavaLanguageVersion.of(21)) }
