@@ -78,7 +78,7 @@ class BeakerScreen(
         graphics.text(font, "Beaker: $cur / $cap mL", leftPos, topPos - 12, 0xFFFFFF)
     }
 
-    override fun renderBg(graphics: net.minecraft.client.gui.GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+    override fun renderBg(graphics: net.minecraft.client.gui.GuiGraphicsExtractor, partialTick: Float, mouseX: Int, mouseY: Int) {
         // No background texture yet.
     }
     *///?} else {
@@ -89,7 +89,7 @@ class BeakerScreen(
         graphics.drawString(font, "Beaker: $cur / $cap mL", leftPos, topPos - 12, 0xFFFFFF)
     }
 
-    override fun renderBg(graphics: net.minecraft.client.gui.GuiGraphics, mouseX: Int, mouseY: Int, delta: Float) {
+    override fun renderBg(graphics: net.minecraft.client.gui.GuiGraphics, partialTick: Float, mouseX: Int, mouseY: Int) {
         // No background texture yet.
     }
     //?}

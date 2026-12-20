@@ -5,7 +5,11 @@ import com.sbby.sslab.block.BeakerBlockEntity
 import com.sbby.sslab.gui.BeakerMenu
 import com.sbby.sslab.registry.CommonRegistry
 import net.fabricmc.api.ModInitializer
-import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder
+//? if >=1.21.2 {
+/*import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder
+*///?} else {
+import net.minecraft.world.level.block.entity.BlockEntityType
+//?}
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
@@ -50,10 +54,17 @@ object SslabMod : ModInitializer {
         CommonRegistry.items.beaker = beakerItem
 
         // Block entities
-        val beakerBe = FabricBlockEntityTypeBuilder.create(
+        //? if >=1.21.2 {
+        /*val beakerBe = FabricBlockEntityTypeBuilder.create(
             { pos, state -> BeakerBlockEntity(pos, state) },
             beakerBlock,
         ).build()
+        *///?} else {
+        val beakerBe = BlockEntityType.Builder.of(
+            { pos, state -> BeakerBlockEntity(pos, state) },
+            beakerBlock,
+        ).build(null)
+        //?}
         Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("beaker"), beakerBe)
         CommonRegistry.blockEntities.beaker = beakerBe
 
@@ -62,7 +73,7 @@ object SslabMod : ModInitializer {
             { id, inv -> BeakerMenu(id, inv) },
             FeatureFlags.DEFAULT_FLAGS,
         )
-        Registry.register(Registries.MENU, id("beaker"), beakerMenu)
+        Registry.register(BuiltInRegistries.MENU, id("beaker"), beakerMenu)
         CommonRegistry.menus.beaker = beakerMenu
     }
 }
