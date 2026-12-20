@@ -49,11 +49,11 @@ class BeakerMenu(
         //? if >=26.4 {
         /*for (row in 0 until 3) {
             for (col in 0 until 9) {
-                addSlot(Slot(inventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18, null))
+                addSlot(Slot(inventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18, Slot.Section.values()[0]))
             }
         }
         for (col in 0 until 9) {
-            addSlot(Slot(inventory, col, 8 + col * 18, 142, null))
+            addSlot(Slot(inventory, col, 8 + col * 18, 142, Slot.Section.values()[0]))
         }
         *///?} else {
         for (row in 0 until 3) {

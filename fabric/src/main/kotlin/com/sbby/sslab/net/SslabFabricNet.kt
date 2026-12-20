@@ -40,7 +40,11 @@ object SslabFabricNet {
 
     /** Call from the common initializer. */
     fun registerCommon() {
+        //? if >=26.1 {
+        /*PayloadTypeRegistry.serverboundPlay().register(PourPayload.TYPE, PourPayload.CODEC)
+        *///?} else {
         PayloadTypeRegistry.playC2S().register(PourPayload.TYPE, PourPayload.CODEC)
+        //?}
         ServerPlayNetworking.registerGlobalReceiver(PourPayload.TYPE) { payload, context ->
             val player = context.player()
             if (player.containerMenu is BeakerMenu) {
