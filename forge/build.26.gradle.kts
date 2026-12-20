@@ -29,7 +29,7 @@ repositories {
 dependencies {
     implementation(minecraft.dependency("net.minecraftforge:forge:$mcVer-$forgeVer"))
     // GeckoLib 5 for 26.4
-    implementation(minecraft.dependency("com.geckolib:geckolib-forge-26.4:5.6"))
+    implementation("com.geckolib:geckolib-forge-26.4:5.6")
 }
 
 java { toolchain.languageVersion.set(JavaLanguageVersion.of(25)) }
