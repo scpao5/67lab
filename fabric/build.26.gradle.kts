@@ -43,3 +43,6 @@ tasks.processResources {
         expand(props)
     }
 }
+
+// Let Stonecutter add its generated (processed) sources to the main source set.
+sc.configureSource(sourceSets.main)
