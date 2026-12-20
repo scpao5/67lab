@@ -16,7 +16,7 @@ repositories {
 }
 
 dependencies {
-    implementation("net.minecraftforge:forge:$mcVer-$forgeVer")
+    implementation(minecraft.dependency("net.minecraftforge:forge:$mcVer-$forgeVer"))
 }
 
 java { toolchain.languageVersion.set(JavaLanguageVersion.of(25)) }

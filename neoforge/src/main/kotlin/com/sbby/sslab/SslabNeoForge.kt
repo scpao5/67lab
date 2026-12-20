@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.common.Mod
 import net.neoforged.neoforge.registries.DeferredRegister
+import java.util.function.Supplier
 
 /**
  * NeoForge entry point.
@@ -36,30 +37,30 @@ class SslabNeoForge(modBus: IEventBus) {
 
     object Blocks {
         val REGISTRY = DeferredRegister.create(Registries.BLOCK, "sslab")
-        val BEAKER = REGISTRY.register("beaker") { BeakerBlock(
-            BlockBehaviour.Properties.of().strength(0.3f).sound(SoundType.GLASS).noOcclusion()
-        ) }
+        val BEAKER = REGISTRY.register("beaker", Supplier {
+            BeakerBlock(BlockBehaviour.Properties.of().strength(0.3f).sound(SoundType.GLASS).noOcclusion())
+        })
     }
 
     object Items {
         val REGISTRY = DeferredRegister.create(Registries.ITEM, "sslab")
-        val BEAKER = REGISTRY.register("beaker") { BlockItem(Blocks.BEAKER.get(), Item.Properties()) }
+        val BEAKER = REGISTRY.register("beaker", Supplier { BlockItem(Blocks.BEAKER.get(), Item.Properties()) })
     }
 
     object BlockEntities {
         val REGISTRY = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "sslab")
-        val BEAKER = REGISTRY.register("beaker") {
+        val BEAKER = REGISTRY.register("beaker", Supplier {
             BlockEntityType.Builder.of(
                 { pos, state -> BeakerBlockEntity(pos, state) },
                 Blocks.BEAKER.get(),
             ).build(null)
-        }
+        })
     }
 
     object Menus {
         val REGISTRY = DeferredRegister.create(Registries.MENU, "sslab")
-        val BEAKER = REGISTRY.register("beaker") {
+        val BEAKER = REGISTRY.register("beaker", Supplier {
             MenuType({ id, inv -> BeakerMenu(id, inv) }, net.minecraft.world.flag.FeatureFlags.DEFAULT_FLAGS)
-        }
+        })
     }
 }

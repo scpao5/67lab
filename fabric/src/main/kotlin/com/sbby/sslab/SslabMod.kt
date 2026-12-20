@@ -37,9 +37,11 @@ object SslabMod : ModInitializer {
 
     //? if >=1.21.11 {
     /*fun id(path: String): Identifier = Identifier.fromNamespaceAndPath(MOD_ID, path)
-    *///?} else {
+    *///?} elif >=1.21 {
     fun id(path: String): ResourceLocation = ResourceLocation.fromNamespaceAndPath(MOD_ID, path)
-    //?}
+    //?} else {
+    /*fun id(path: String): ResourceLocation = ResourceLocation(MOD_ID, path)
+    *///?}
 
     override fun onInitialize() {
         registerContent()
