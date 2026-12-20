@@ -4,7 +4,7 @@ package com.sbby.sslab.chemistry
 enum class Phase { SOLID, LIQUID, GAS }
 
 /**
- * A substance that exists in the chemistry lab.
+ * A substance that exists in the laboratory.
  *
  * @property id stable identifier (the source data id, e.g. "92")
  * @property chineseName display name, e.g. "高锰酸钾"

@@ -1,4 +1,4 @@
-// 67 Chemistry Laboratory - NeoForge loader, 1.21.1 (the only NeoForge target)
+// 67 Laboratory - NeoForge loader, 1.21.1 (the only NeoForge target)
 plugins {
     id("net.neoforged.moddev") version "2.0.144"
     kotlin("jvm") version "2.3.21"
@@ -13,7 +13,7 @@ neoForge {
 
 java { toolchain.languageVersion.set(JavaLanguageVersion.of(21)) }
 
-// Share the common branch sources (chemistry engine, registries, etc.)
+// Share the common branch sources (science engine, registries, etc.)
 sourceSets.main {
     kotlin.srcDir(rootProject.file("common/src/main/kotlin"))
     resources.srcDir(rootProject.file("common/src/main/resources"))

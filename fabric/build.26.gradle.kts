@@ -1,4 +1,4 @@
-// 67 Chemistry Laboratory - Fabric loader, 26.x era (unobfuscated; no mappings)
+// 67 Laboratory - Fabric loader, 26.x era (unobfuscated; no mappings)
 plugins {
     id("net.fabricmc.fabric-loom") version "1.17.21"
     kotlin("jvm") version "2.3.21"
@@ -21,7 +21,7 @@ dependencies {
 
 java { toolchain.languageVersion.set(JavaLanguageVersion.of(25)) }
 
-// Share the common branch sources (chemistry engine, registries, etc.)
+// Share the common branch sources (science engine, registries, etc.)
 sourceSets.main {
     kotlin.srcDir(rootProject.file("common/src/main/kotlin"))
     resources.srcDir(rootProject.file("common/src/main/resources"))

@@ -1,7 +1,7 @@
 package com.sbby.sslab.chemistry
 
 /**
- * The shared chemistry engine. Pure Kotlin (plus Gson, bundled with Minecraft),
+ * The shared science engine. Pure Kotlin (plus Gson, bundled with Minecraft),
  * so it compiles identically on every supported MC version and loader.
  */
 object ChemicalEngine {
@@ -39,7 +39,7 @@ object ChemicalEngine {
     fun reactionsFor(substanceIds: Collection<String>): List<ChemReaction> =
         reactions.values.filter { r -> r.reactants.keys.isNotEmpty() && r.reactants.keys.all { it in substanceIds } }
 
-    /** Populate the engine from the bundled chemistry data. */
+    /** Populate the engine from the bundled science data. */
     fun bootstrap() {
         if (bootstrapped) return
         bootstrapped = true

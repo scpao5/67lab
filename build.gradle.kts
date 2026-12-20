@@ -1,4 +1,4 @@
-// 67 Chemistry Laboratory - central build script (Stonecutter)
+// 67 Laboratory - central build script (Stonecutter)
 // Per-version build logic lives in versions/<version>/build.gradle.kts
 
 allprojects {

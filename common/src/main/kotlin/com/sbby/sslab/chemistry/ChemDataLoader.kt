@@ -5,7 +5,7 @@ import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 
 /**
- * Loads the baked-in chemistry data (substances.json / equations.json) into
+ * Loads the baked-in science data (substances.json / equations.json) into
  * the [ChemicalEngine]. Uses Gson, which ships with every supported MC version.
  */
 object ChemDataLoader {
