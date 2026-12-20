@@ -15,8 +15,6 @@ java { toolchain.languageVersion.set(JavaLanguageVersion.of(21)) }
 
 // Share the common branch sources (science engine, registries, etc.)
 sourceSets.main {
-    kotlin.srcDir(rootProject.file("src/main/kotlin"))
-    resources.srcDir(rootProject.file("src/main/resources"))
     kotlin.srcDir(rootProject.file("neoforge/src/main/kotlin"))
     resources.srcDir(rootProject.file("neoforge/src/main/resources"))
 }
