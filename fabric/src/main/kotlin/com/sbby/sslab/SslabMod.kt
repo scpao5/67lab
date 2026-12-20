@@ -5,11 +5,7 @@ import com.sbby.sslab.block.BeakerBlockEntity
 import com.sbby.sslab.gui.BeakerMenu
 import com.sbby.sslab.registry.CommonRegistry
 import net.fabricmc.api.ModInitializer
-//? if >=1.21.2 {
-/*import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder
-*///?} else {
 import net.minecraft.world.level.block.entity.BlockEntityType
-//?}
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
@@ -24,7 +20,9 @@ import net.minecraft.world.inventory.MenuType
 import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.Item
 import net.minecraft.world.level.block.Block
+//? if <26.4 {
 import net.minecraft.world.level.block.SoundType
+//?}
 import net.minecraft.world.level.block.state.BlockBehaviour
 
 /**
@@ -53,6 +51,7 @@ object SslabMod : ModInitializer {
         val beakerBlock = BeakerBlock(
             BlockBehaviour.Properties.of()
                 .strength(0.3f)
+                //? if <26.4
                 .sound(SoundType.GLASS)
                 .noOcclusion()
         )
@@ -63,18 +62,11 @@ object SslabMod : ModInitializer {
         Registry.register(BuiltInRegistries.ITEM, id("beaker"), beakerItem)
         CommonRegistry.items.beaker = beakerItem
 
-        // Block entities
-        //? if >=1.21.2 {
-        /*val beakerBe = FabricBlockEntityTypeBuilder.create(
-            { pos, state -> BeakerBlockEntity(pos, state) },
-            beakerBlock,
-        ).build()
-        *///?} else {
+        // Block entities (vanilla builder works on all versions)
         val beakerBe = BlockEntityType.Builder.of(
             { pos, state -> BeakerBlockEntity(pos, state) },
             beakerBlock,
         ).build(null)
-        //?}
         Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("beaker"), beakerBe)
         CommonRegistry.blockEntities.beaker = beakerBe
 
