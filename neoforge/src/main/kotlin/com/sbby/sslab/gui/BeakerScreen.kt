@@ -71,8 +71,8 @@ class BeakerScreen(
     }
 
     //? if >=26.1 {
-    /*override fun extractRenderState(graphics: net.minecraft.client.gui.GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
-        super.extractRenderState(graphics, mouseX, mouseY, delta)
+    /*override fun extractRenderState(graphics: net.minecraft.client.gui.GuiGraphicsExtractor) {
+        super.extractRenderState(graphics)
         val cur = menu.data.get(0)
         val cap = menu.data.get(1)
         graphics.text(font, "Beaker: $cur / $cap mL", leftPos, topPos - 12, 0xFFFFFF)

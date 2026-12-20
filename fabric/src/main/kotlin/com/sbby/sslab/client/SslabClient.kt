@@ -9,7 +9,7 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking
 //? if >=26.4 {
 /*import net.minecraft.client.gui.screens.MenuScreens
 import net.minecraft.core.Registry
-import net.minecraft.core.registries.BuiltInClientRegistries
+import net.minecraft.client.core.registries.BuiltInClientRegistries
 import net.minecraft.resources.Identifier
 *///?} else {
 import net.minecraft.client.gui.screens.MenuScreens
