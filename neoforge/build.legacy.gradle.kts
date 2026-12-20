@@ -17,4 +17,21 @@ java { toolchain.languageVersion.set(JavaLanguageVersion.of(21)) }
 sourceSets.main {
     kotlin.srcDir(rootProject.file("common/src/main/kotlin"))
     resources.srcDir(rootProject.file("common/src/main/resources"))
+    kotlin.srcDir(rootProject.file("neoforge/src/main/kotlin"))
+    resources.srcDir(rootProject.file("neoforge/src/main/resources"))
+}
+
+// Expand ${...} placeholders in mod metadata files.
+tasks.processResources {
+    val props = mapOf(
+        "mod_id" to project.property("mod_id"),
+        "mod_version" to project.property("mod_version"),
+        "mod_name" to project.property("mod_name"),
+        "mod_description" to project.property("mod_description"),
+        "mod_author" to project.property("mod_author"),
+    )
+    inputs.properties(props)
+    filesMatching(listOf("fabric.mod.json", "META-INF/mods.toml", "META-INF/neoforge.mods.toml")) {
+        expand(props)
+    }
 }

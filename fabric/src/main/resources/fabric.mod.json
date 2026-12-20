@@ -4,14 +4,19 @@
   "version": "${mod_version}",
   "name": "${mod_name}",
   "description": "${mod_description}",
-  "authors": ["${mod_author}"],
+  "authors": [
+    "${mod_author}"
+  ],
   "license": "AGPL-3.0",
   "environment": "*",
   "entrypoints": {
-    "main": ["com.sbby.sslab.SslabMod"],
-    "client": ["com.sbby.sslab.client.SslabClient"]
+    "main": [
+      "com.sbby.sslab.SslabMod"
+    ],
+    "client": [
+      "com.sbby.sslab.client.SslabClient"
+    ]
   },
-  "mixins": ["sslab.mixins.json"],
   "depends": {
     "fabricloader": ">=${loader_version}",
     "minecraft": "~${minecraft_version}",

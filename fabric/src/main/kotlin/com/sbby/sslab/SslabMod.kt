@@ -1,0 +1,67 @@
+package com.sbby.sslab
+
+import com.sbby.sslab.block.BeakerBlock
+import com.sbby.sslab.block.BeakerBlockEntity
+import com.sbby.sslab.gui.BeakerMenu
+import com.sbby.sslab.registry.CommonRegistry
+import net.fabricmc.api.ModInitializer
+import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder
+import net.minecraft.core.Registry
+import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.core.registries.Registries
+import net.minecraft.resources.ResourceKey
+import net.minecraft.resources.ResourceLocation
+import net.minecraft.world.flag.FeatureFlags
+import net.minecraft.world.inventory.MenuType
+import net.minecraft.world.item.BlockItem
+import net.minecraft.world.item.Item
+import net.minecraft.world.level.block.Block
+import net.minecraft.world.level.block.SoundType
+import net.minecraft.world.level.block.state.BlockBehaviour
+
+/**
+ * Fabric entry point. Registers the mod's blocks, items, block entities and
+ * menus using Fabric's registry API.
+ */
+object SslabMod : ModInitializer {
+
+    const val MOD_ID = "sslab"
+
+    fun id(path: String): ResourceLocation = ResourceLocation.fromNamespaceAndPath(MOD_ID, path)
+
+    override fun onInitialize() {
+        registerContent()
+    }
+
+    private fun registerContent() {
+        // Blocks
+        val beakerBlock = BeakerBlock(
+            BlockBehaviour.Properties.of()
+                .strength(0.3f)
+                .sound(SoundType.GLASS)
+                .noOcclusion()
+        )
+        Registry.register(BuiltInRegistries.BLOCK, id("beaker"), beakerBlock)
+
+        // Items
+        val beakerItem = BlockItem(beakerBlock, Item.Properties())
+        Registry.register(BuiltInRegistries.ITEM, id("beaker"), beakerItem)
+        CommonRegistry.items.beaker = beakerItem
+
+        // Block entities
+        val beakerBe = FabricBlockEntityTypeBuilder.create(
+            { pos, state -> BeakerBlockEntity(pos, state) },
+            beakerBlock,
+        ).build()
+        Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("beaker"), beakerBe)
+        CommonRegistry.blockEntities.beaker = beakerBe
+
+        // Menus
+        val beakerMenu = MenuType(
+            { id, inv -> BeakerMenu(id, inv) },
+            FeatureFlags.DEFAULT_FLAGS,
+        )
+        Registry.register(Registries.MENU, id("beaker"), beakerMenu)
+        CommonRegistry.menus.beaker = beakerMenu
+    }
+}
