@@ -23,7 +23,6 @@ repositories {
 dependencies {
     // GeckoLib 4 for 1.21.1 (NeoForge)
     implementation("software.bernie.geckolib:geckolib-neoforge-1.21.1:4.9.6")
-    interfaceInjectionData("software.bernie.geckolib:geckolib-neoforge-1.21.1:4.9.6")
 }
 
 java { toolchain.languageVersion.set(JavaLanguageVersion.of(21)) }

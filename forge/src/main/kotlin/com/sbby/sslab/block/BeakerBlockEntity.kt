@@ -6,7 +6,15 @@ import net.minecraft.core.BlockPos
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.state.BlockState
-//? if <26.4 {
+//? if <1.21 {
+/*import software.bernie.geckolib.animatable.GeoBlockEntity
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache
+import software.bernie.geckolib.core.animatable.instance.InstancedAnimatableInstanceCache
+import software.bernie.geckolib.core.animation.AnimatableManager
+import software.bernie.geckolib.core.animation.AnimationController
+import software.bernie.geckolib.core.animation.RawAnimation
+import software.bernie.geckolib.core.object.PlayState
+*///?} elif <26.4 {
 import software.bernie.geckolib.animatable.GeoBlockEntity
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache
 import software.bernie.geckolib.animatable.instance.InstancedAnimatableInstanceCache
@@ -20,7 +28,7 @@ import com.geckolib.animatable.instance.AnimatableInstanceCache
 import com.geckolib.animatable.instance.InstancedAnimatableInstanceCache
 import com.geckolib.animatable.manager.AnimatableManager
 import com.geckolib.animation.AnimationController
-import com.geckolib.animation.object.PlayState
+import com.geckolib.animation.`object`.PlayState
 import com.geckolib.animation.RawAnimation
 *///?}
 
