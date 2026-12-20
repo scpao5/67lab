@@ -28,8 +28,8 @@ java { toolchain.languageVersion.set(JavaLanguageVersion.of(javaVer)) }
 
 // Share the common branch sources (science engine, registries, etc.)
 sourceSets.main {
-    kotlin.srcDir(rootProject.file("common/src/main/kotlin"))
-    resources.srcDir(rootProject.file("common/src/main/resources"))
+    kotlin.srcDir(rootProject.file("src/main/kotlin"))
+    resources.srcDir(rootProject.file("src/main/resources"))
     kotlin.srcDir(rootProject.file("fabric/src/main/kotlin"))
     resources.srcDir(rootProject.file("fabric/src/main/resources"))
 }

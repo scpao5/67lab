@@ -23,7 +23,6 @@ stonecutter {
     kotlinController = true
     create(rootProject) {
         // Each loader branch carries the Minecraft versions it can actually target.
-        branch("common")   { versions("1.20.1", "1.21.1", "26.4.1") }
         branch("fabric")   { versions("1.20.1", "1.21.1", "26.4.1") }
         branch("forge")    { versions("1.20.1", "1.21.1", "26.4.1") }
         branch("neoforge") { versions("1.21.1") }   // 1.20.1 is EOL; 26.x is beta-only for now
