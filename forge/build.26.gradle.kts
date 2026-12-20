@@ -13,7 +13,8 @@ base { archivesName.set("sslab-forge-$mcVer") }
 repositories {
     minecraft.mavenizer(this)
     maven("https://maven.minecraftforge.net/")
-    maven("https://repo.maven.apache.org/maven2/")
+    maven("https://libraries.minecraft.net/")
+    mavenCentral()
 }
 
 dependencies {

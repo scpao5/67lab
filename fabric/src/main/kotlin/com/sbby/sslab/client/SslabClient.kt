@@ -8,7 +8,8 @@ import net.fabricmc.api.ClientModInitializer
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking
 import net.minecraft.client.gui.screens.MenuScreens
 //? if <1.20.5 {
-import net.minecraft.network.PacketByteBufs
+import net.minecraft.network.FriendlyByteBuf
+import io.netty.buffer.Unpooled
 //?}
 
 /**
@@ -24,7 +25,7 @@ object SslabClient : ClientModInitializer {
                 //? if >=1.20.5 {
                 /*ClientPlayNetworking.send(SslabFabricNet.PourPayload(slot, amount))
                 *///?} else {
-                val buf = PacketByteBufs.create()
+                val buf = FriendlyByteBuf(Unpooled.buffer())
                 buf.writeInt(slot); buf.writeInt(amount)
                 ClientPlayNetworking.send(SslabFabricNet.POUR_ID, buf)
                 //?}

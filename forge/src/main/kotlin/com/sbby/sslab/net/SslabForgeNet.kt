@@ -29,7 +29,7 @@ object SslabForgeNet {
             .encoder { msg, buf -> buf.writeInt(msg.sourceSlot); buf.writeInt(msg.amount) }
             .decoder { buf -> PourMsg(buf.readInt(), buf.readInt()) }
             .consumerMainThread { msg, ctx ->
-                val player = ctx.get()!!.sender
+                val player = ctx.get()!!.sender!!
                 val menu = player.containerMenu
                 if (menu is BeakerMenu) {
                     menu.handlePour(player.level(), msg.sourceSlot, msg.amount)
