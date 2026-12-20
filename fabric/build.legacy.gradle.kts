@@ -1,6 +1,6 @@
 // 67 Laboratory - Fabric loader, 1.x era (obfuscated; remapping loom)
 plugins {
-    id("net.fabricmc.fabric-loom-remap") version "1.17.21"
+    id("net.fabricmc.fabric-loom-remap") version "1.19.6"
     kotlin("jvm") version "2.5.0"
 }
 
