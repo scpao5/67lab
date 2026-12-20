@@ -1,7 +1,7 @@
 // 67 Laboratory - Fabric loader, 26.x era (unobfuscated; no mappings)
 plugins {
     id("net.fabricmc.fabric-loom") version "1.20.1"
-    kotlin("jvm") version "2.3.21"
+    kotlin("jvm") version "2.5.0"
 }
 
 val mcVer = sc.current.version
@@ -37,6 +37,8 @@ tasks.processResources {
         "mod_name" to project.property("mod_name"),
         "mod_description" to project.property("mod_description"),
         "mod_author" to project.property("mod_author"),
+        "loader_version" to loaderVer,
+        "minecraft_version" to mcVer,
     )
     inputs.properties(props)
     filesMatching(listOf("fabric.mod.json", "META-INF/mods.toml", "META-INF/neoforge.mods.toml")) {

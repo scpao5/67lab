@@ -1,7 +1,7 @@
 // 67 Laboratory - Forge loader, 1.21.1 (ForgeGradle 7, obfuscated -> mappings)
 plugins {
     id("net.minecraftforge.gradle") version "[7.0.17,8)"
-    kotlin("jvm") version "2.3.21"
+    kotlin("jvm") version "2.5.0"
 }
 
 val mcVer = sc.current.version

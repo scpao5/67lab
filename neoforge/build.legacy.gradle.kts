@@ -1,7 +1,7 @@
 // 67 Laboratory - NeoForge loader, 1.21.1 (the only NeoForge target)
 plugins {
     id("net.neoforged.moddev") version "2.0.144"
-    kotlin("jvm") version "2.3.21"
+    kotlin("jvm") version "2.5.0"
 }
 
 val mcVer = sc.current.version

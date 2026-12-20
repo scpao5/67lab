@@ -1,16 +1,15 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# CI monitor: poll GitHub Actions every 90s, append timestamped status to log.
+# CI monitor: poll GitHub Actions every 30s, append timestamped status to log.
 LOG=/data/data/com.termux/files/home/sslab/.ci_monitor/ci_watch.log
 TOKEN=$(cat /data/data/com.termux/files/home/.config/gh-token)
 REPO=scpao5/67lab
 
 log() { echo "$(date '+%Y-%m-%d %H:%M:%S') $1" >> "$LOG"; }
 
-log "=== monitor started ==="
+log "=== monitor started (30s) ==="
 LAST=""
 while true; do
-  TS=$(date '+%Y-%m-%d %H:%M:%S')
-  JSON=$(curl -s -m 30 -H "Authorization: Bearer $TOKEN" \
+  JSON=$(curl -s -m 25 -H "Authorization: Bearer $TOKEN" \
     "https://api.github.com/repos/$REPO/actions/runs?per_page=1")
   RES=$(echo "$JSON" | python3 -c "
 import sys,json
@@ -28,5 +27,5 @@ except Exception as e:
   else
     log "same: $RES"
   fi
-  sleep 90
+  sleep 30
 done

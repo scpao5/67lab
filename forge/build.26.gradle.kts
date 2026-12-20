@@ -2,7 +2,7 @@
 // 26.1+ ships unobfuscated -> official names, no mappings; Java 25.
 plugins {
     id("net.minecraftforge.gradle") version "[7.0.17,8)"
-    kotlin("jvm") version "2.3.21"
+    kotlin("jvm") version "2.5.0"
 }
 
 val mcVer = sc.current.version
