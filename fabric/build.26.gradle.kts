@@ -1,6 +1,6 @@
 // 67 Laboratory - Fabric loader, 26.x era (unobfuscated; no mappings)
 plugins {
-    id("net.fabricmc.fabric-loom") version "1.17.21"
+    id("net.fabricmc.fabric-loom") version "1.18.2"
     kotlin("jvm") version "2.3.21"
 }
 

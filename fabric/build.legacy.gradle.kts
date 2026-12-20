@@ -21,7 +21,7 @@ dependencies {
     mappings(loom.officialMojangMappings())
     modImplementation("net.fabricmc:fabric-loader:$loaderVer")
     modImplementation("net.fabricmc.fabric-api:fabric-api:$fabricApiVer")
-    modImplementation("net.fabricmc:fabric-language-kotlin:$flkVer")
+    implementation("net.fabricmc:fabric-language-kotlin:$flkVer")
 }
 
 java { toolchain.languageVersion.set(JavaLanguageVersion.of(javaVer)) }

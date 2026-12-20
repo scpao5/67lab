@@ -18,26 +18,26 @@ jobs:
       matrix:
         include:
           # Fabric (3 versions)
-          - { branch: fabric,   mc: "1.20.1" }
-          - { branch: fabric,   mc: "1.21.1" }
-          - { branch: fabric,   mc: "26.4.1" }
+          - { branch: fabric,   mc: "1.20.1", java: 21 }
+          - { branch: fabric,   mc: "1.21.1", java: 21 }
+          - { branch: fabric,   mc: "26.4.1", java: 25 }
           # Forge (3 versions)
-          - { branch: forge,    mc: "1.20.1" }
-          - { branch: forge,    mc: "1.21.1" }
-          - { branch: forge,    mc: "26.4.1" }
+          - { branch: forge,    mc: "1.20.1", java: 21 }
+          - { branch: forge,    mc: "1.21.1", java: 21 }
+          - { branch: forge,    mc: "26.4.1", java: 25 }
           # NeoForge (1.21.1 only: 1.20.1 EOL, 26.x beta-only)
-          - { branch: neoforge, mc: "1.21.1" }
+          - { branch: neoforge, mc: "1.21.1", java: 21 }
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # Gradle runs on JDK 21: Stonecutter 0.9.8 requires JVM 21+.
-      # Compile-level JDK (17/21/25) is set per node via java toolchain in build scripts.
-      - name: Set up JDK 21 (Gradle runtime)
+      # Gradle runtime JDK: 21 for most (Stonecutter needs JVM 21+),
+      # 25 for 26.4.1 (loom 1.18 requires a JVM 25 Gradle runtime).
+      - name: Set up JDK ${{ matrix.java }} (Gradle runtime)
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 21
+          java-version: ${{ matrix.java }}
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4

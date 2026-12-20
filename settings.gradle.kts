@@ -40,7 +40,8 @@ stonecutter {
                 branch == "forge" && v == "1.21.1" -> "forge7"
                 else -> "legacy"
             }
-            "$branch/build.$era.gradle.kts"
+            // Node build scripts live in the branch directory -> relative path only.
+            "build.$era.gradle.kts"
         }
     }
 }
