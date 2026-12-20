@@ -10,7 +10,10 @@ import net.minecraft.world.level.block.state.BlockState
 /**
  * Block entity holding the liquid state of a beaker block.
  */
-//? if >=1.21 {
+//? if >=26.4 {
+/*import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
+*///?} elif >=1.21 {
 import net.minecraft.core.HolderLookup
 //?}
 
@@ -25,7 +28,16 @@ class BeakerBlockEntity(
             setChanged()
         }
 
-    //? if >=1.21 {
+    //? if >=26.4 {
+    /*override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
+        container = ContainerStateCodec.decode(input.getStringOr(KEY, ""), DEFAULT_CAPACITY)
+    }
+    override fun saveAdditional(output: ValueOutput) {
+        super.saveAdditional(output)
+        output.putString(KEY, ContainerStateCodec.encode(container))
+    }
+    *///?} elif >=1.21 {
     override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
         super.loadAdditional(tag, registries)
         container = ContainerStateCodec.decode(tag.getString(KEY), DEFAULT_CAPACITY)
