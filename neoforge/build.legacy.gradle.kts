@@ -12,3 +12,9 @@ neoForge {
 }
 
 java { toolchain.languageVersion.set(JavaLanguageVersion.of(21)) }
+
+// Share the common branch sources (chemistry engine, registries, etc.)
+sourceSets.main {
+    kotlin.srcDir(rootProject.file("common/src/main/kotlin"))
+    resources.srcDir(rootProject.file("common/src/main/resources"))
+}
