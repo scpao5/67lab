@@ -14,10 +14,6 @@ legacyForge {
 java { toolchain.languageVersion.set(JavaLanguageVersion.of(17)) }
 
 // Share the common branch sources (science engine, registries, etc.)
-sourceSets.main {
-    kotlin.srcDir(rootProject.file("forge/src/main/kotlin"))
-    resources.srcDir(rootProject.file("forge/src/main/resources"))
-}
 
 // Expand ${...} placeholders in mod metadata files.
 tasks.processResources {
