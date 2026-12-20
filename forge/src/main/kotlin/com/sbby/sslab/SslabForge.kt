@@ -34,6 +34,8 @@ class SslabForge {
         CommonRegistry.items.beaker = Items.BEAKER.get()
         CommonRegistry.blockEntities.beaker = BlockEntities.BEAKER.get()
         CommonRegistry.menus.beaker = Menus.BEAKER.get()
+
+        com.sbby.sslab.net.SslabForgeNet.register()
     }
 
     object Blocks {

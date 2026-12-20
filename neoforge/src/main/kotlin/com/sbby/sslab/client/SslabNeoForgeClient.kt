@@ -19,7 +19,13 @@ object SslabNeoForgeClient {
     @SubscribeEvent
     fun registerScreens(event: RegisterMenuScreensEvent) {
         event.register(SslabNeoForge.Menus.BEAKER.get()) { menu, inv, title ->
-            BeakerScreen(menu as BeakerMenu, inv, title)
+            val screen = BeakerScreen(menu as BeakerMenu, inv, title)
+            screen.onPourRequested = { amount ->
+                val slot = (menu as BeakerMenu).selectedSourceSlot
+                net.neoforged.neoforge.network.PacketDistributor.sendToServer(
+                    com.sbby.sslab.net.SslabNeoForgeNet.PourPayload(slot, amount))
+            }
+            screen
         }
     }
 }

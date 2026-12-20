@@ -20,7 +20,12 @@ object SslabForgeClient {
     fun onClientSetup(event: FMLClientSetupEvent) {
         event.enqueueWork {
             MenuScreens.register(SslabForge.Menus.BEAKER.get()) { menu, inv, title ->
-                BeakerScreen(menu as BeakerMenu, inv, title)
+                val screen = BeakerScreen(menu as BeakerMenu, inv, title)
+                screen.onPourRequested = { amount ->
+                    val slot = (menu as BeakerMenu).selectedSourceSlot
+                    com.sbby.sslab.net.SslabForgeNet.sendPour(slot, amount)
+                }
+                screen
             }
         }
     }

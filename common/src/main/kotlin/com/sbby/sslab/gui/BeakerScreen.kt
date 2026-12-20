@@ -1,5 +1,6 @@
 package com.sbby.sslab.gui
 
+import net.minecraft.client.gui.components.AbstractSliderButton
 import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.components.EditBox
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
@@ -38,6 +39,12 @@ class BeakerScreen(
         addRenderableWidget(Button.builder(Component.literal("Pour")) {
             onPourRequested(amount)
         }.bounds(leftPos + 140, topPos + 10, 50, 20).build())
+
+        // Slider for the amount, bounded by the beaker capacity.
+        val cap = menu.data.get(1).coerceAtLeast(1)
+        addRenderableWidget(AmountSlider(leftPos + 10, topPos + 34, 180, 20, amount, cap) { v ->
+            amount = v
+        })
     }
 
     /**
@@ -45,6 +52,23 @@ class BeakerScreen(
      * send the network packet; the default does nothing.
      */
     var onPourRequested: (Int) -> Unit = {}
+
+    /** A slider choosing an amount in [0, max]. */
+    private class AmountSlider(
+        x: Int, y: Int, w: Int, h: Int,
+        value: Int, val max: Int,
+        val onChange: (Int) -> Unit,
+    ) : AbstractSliderButton(x, y, w, h, Component.empty(), (value.toDouble() / max).coerceIn(0.0, 1.0)) {
+        override fun updateMessage() {
+            message = Component.literal("Amount: ${value()}")
+        }
+        fun value(): Int = (this.value * max).toInt().coerceIn(0, max)
+        override fun applyValue() {
+            onChange(value())
+            updateMessage()
+        }
+        init { updateMessage() }
+    }
 
     //? if >=26.1 {
     /*override fun extractRenderState(graphics: net.minecraft.client.gui.GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
