@@ -58,3 +58,6 @@ sc.tasks.configureSource(sourceSets.main.get())
 tasks.named("compileKotlin") {
     dependsOn("stonecutterGenerate")
 }
+
+runCatching { println("DEBUG generatedSourcesDir = " + sc.tasks.generatedSourcesDir) }
+runCatching { println("DEBUG kotlin srcDirs = " + sourceSets.main.get().kotlin.srcDirs) }
