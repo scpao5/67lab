@@ -31,6 +31,7 @@ object SslabMod : ModInitializer {
 
     override fun onInitialize() {
         registerContent()
+        com.sbby.sslab.net.SslabFabricNet.registerCommon()
     }
 
     private fun registerContent() {
