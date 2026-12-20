@@ -51,3 +51,8 @@ tasks.processResources {
 
 // Let Stonecutter add its generated (processed) sources to the main source set.
 sc.tasks.configureSource(sourceSets.main.get())
+
+// Make sure Stonecutter has generated the processed sources before compiling.
+tasks.named("compileKotlin") {
+    dependsOn("stonecutterGenerate")
+}
