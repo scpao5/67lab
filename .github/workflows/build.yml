@@ -18,30 +18,26 @@ jobs:
       matrix:
         include:
           # Fabric (3 versions)
-          - { branch: fabric,   mc: "1.20.1", java: 17 }
-          - { branch: fabric,   mc: "1.21.1", java: 21 }
-          - { branch: fabric,   mc: "26.4.1", java: 25 }
+          - { branch: fabric,   mc: "1.20.1" }
+          - { branch: fabric,   mc: "1.21.1" }
+          - { branch: fabric,   mc: "26.4.1" }
           # Forge (3 versions)
-          - { branch: forge,    mc: "1.20.1", java: 17 }
-          - { branch: forge,    mc: "1.21.1", java: 21, gradle: "8.14.3" }  # ForgeGradle 6 -> Gradle 8.x
-          - { branch: forge,    mc: "26.4.1", java: 25 }
+          - { branch: forge,    mc: "1.20.1" }
+          - { branch: forge,    mc: "1.21.1" }
+          - { branch: forge,    mc: "26.4.1" }
           # NeoForge (1.21.1 only: 1.20.1 EOL, 26.x beta-only)
-          - { branch: neoforge, mc: "1.21.1", java: 21 }
+          - { branch: neoforge, mc: "1.21.1" }
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up JDK ${{ matrix.java }}
+      # Gradle runs on JDK 21: Stonecutter 0.9.8 requires JVM 21+.
+      # Compile-level JDK (17/21/25) is set per node via java toolchain in build scripts.
+      - name: Set up JDK 21 (Gradle runtime)
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: ${{ matrix.java }}
-
-      - name: Switch Gradle wrapper to ${{ matrix.gradle }}
-        if: matrix.gradle != ''
-        run: |
-          sed -i "s|distributionUrl=.*|distributionUrl=https\\://services.gradle.org/distributions/gradle-${{ matrix.gradle }}-bin.zip|" gradle/wrapper/gradle-wrapper.properties
-          cat gradle/wrapper/gradle-wrapper.properties | grep distributionUrl
+          java-version: 21
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4

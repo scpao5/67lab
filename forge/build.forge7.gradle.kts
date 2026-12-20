@@ -1,7 +1,6 @@
-// 67 Chemistry Laboratory - Forge loader, 1.21.1 (ForgeGradle 6)
-// NOTE: ForgeGradle 6 requires Gradle 8.x; CI switches the wrapper for this node.
+// 67 Chemistry Laboratory - Forge loader, 1.21.1 (ForgeGradle 7, obfuscated -> mappings)
 plugins {
-    id("net.minecraftforge.gradle") version "[6.0.31,7)"
+    id("net.minecraftforge.gradle") version "[7.0.17,8)"
     kotlin("jvm") version "2.3.21"
 }
 
@@ -20,7 +19,7 @@ repositories {
 }
 
 dependencies {
-    minecraft("net.minecraftforge:forge:$mcVer-$forgeVer")
+    implementation("net.minecraftforge:forge:$mcVer-$forgeVer")
 }
 
 java { toolchain.languageVersion.set(JavaLanguageVersion.of(21)) }

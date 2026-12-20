@@ -34,9 +34,10 @@ stonecutter {
         mapBuilds { branch, node ->
             val v = node.version
             val era = when {
+                // 26.x is unobfuscated -> official names, no mappings
                 v.startsWith("26.") -> "26"
-                // Forge 1.21.1 uses ForgeGradle 6 (needs Gradle 8.x in CI)
-                branch == "forge" && v == "1.21.1" -> "forge6"
+                // Forge 1.21.1 & 26.x both use ForgeGradle 7 (requires Gradle 9)
+                branch == "forge" && v == "1.21.1" -> "forge7"
                 else -> "legacy"
             }
             "$branch/build.$era.gradle.kts"
