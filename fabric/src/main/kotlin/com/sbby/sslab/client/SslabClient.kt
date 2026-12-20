@@ -7,6 +7,9 @@ import com.sbby.sslab.registry.CommonRegistry
 import net.fabricmc.api.ClientModInitializer
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking
 import net.minecraft.client.gui.screens.MenuScreens
+//? if <1.20.5 {
+import net.minecraft.network.PacketByteBufs
+//?}
 
 /**
  * Fabric client entry point. Registers the beaker screen and wires the pour
@@ -18,7 +21,13 @@ object SslabClient : ClientModInitializer {
             val screen = BeakerScreen(menu as BeakerMenu, inv, title)
             screen.onPourRequested = { amount ->
                 val slot = (menu as BeakerMenu).selectedSourceSlot
-                ClientPlayNetworking.send(SslabFabricNet.PourPayload(slot, amount))
+                //? if >=1.20.5 {
+                /*ClientPlayNetworking.send(SslabFabricNet.PourPayload(slot, amount))
+                *///?} else {
+                val buf = PacketByteBufs.create()
+                buf.writeInt(slot); buf.writeInt(amount)
+                ClientPlayNetworking.send(SslabFabricNet.POUR_ID, buf)
+                //?}
             }
             screen
         }

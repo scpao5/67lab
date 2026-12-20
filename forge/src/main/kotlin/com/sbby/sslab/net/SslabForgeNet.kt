@@ -26,10 +26,10 @@ object SslabForgeNet {
 
     fun register() {
         CHANNEL.messageBuilder(PourMsg::class.java, 0, NetworkDirection.PLAY_TO_SERVER)
-            .encoder { msg, buf, _ -> buf.writeInt(msg.sourceSlot); buf.writeInt(msg.amount) }
+            .encoder { msg, buf -> buf.writeInt(msg.sourceSlot); buf.writeInt(msg.amount) }
             .decoder { buf -> PourMsg(buf.readInt(), buf.readInt()) }
             .consumerMainThread { msg, ctx ->
-                val player = ctx.sender
+                val player = ctx.get()!!.sender
                 val menu = player.containerMenu
                 if (menu is BeakerMenu) {
                     menu.handlePour(player.level(), msg.sourceSlot, msg.amount)

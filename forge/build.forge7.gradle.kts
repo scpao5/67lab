@@ -14,8 +14,9 @@ minecraft {
 }
 
 repositories {
+    minecraft.mavenizer(this)
     maven("https://maven.minecraftforge.net/")
-    mavenCentral()
+    maven("https://repo.maven.apache.org/maven2/")
 }
 
 dependencies {
