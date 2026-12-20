@@ -19,15 +19,19 @@ import net.minecraft.resources.Identifier
  */
 class BeakerGeoModel : GeoModel<BeakerBlockEntity>() {
 
-    //? if <26.4 {
-    override fun getModelResource(animatable: BeakerBlockEntity): ResourceLocation =
-        ResourceLocation.fromNamespaceAndPath("sslab", "geo/beaker.geo.json")
+    // 1.20.1 has a public ResourceLocation ctor; 1.21+ needs fromNamespaceAndPath
+    //? if <1.21 {
+    /*private fun id(path: String): ResourceLocation = ResourceLocation("sslab", path)
 
-    override fun getTextureResource(animatable: BeakerBlockEntity): ResourceLocation =
-        ResourceLocation.fromNamespaceAndPath("sslab", "textures/entity/beaker.png")
+    override fun getModelResource(animatable: BeakerBlockEntity): ResourceLocation = id("geo/beaker.geo.json")
+    override fun getTextureResource(animatable: BeakerBlockEntity): ResourceLocation = id("textures/entity/beaker.png")
+    override fun getAnimationResource(animatable: BeakerBlockEntity): ResourceLocation = id("animations/beaker.animation.json")
+    *///?} elif <26.4 {
+    private fun id(path: String): ResourceLocation = ResourceLocation.fromNamespaceAndPath("sslab", path)
 
-    override fun getAnimationResource(animatable: BeakerBlockEntity): ResourceLocation =
-        ResourceLocation.fromNamespaceAndPath("sslab", "animations/beaker.animation.json")
+    override fun getModelResource(animatable: BeakerBlockEntity): ResourceLocation = id("geo/beaker.geo.json")
+    override fun getTextureResource(animatable: BeakerBlockEntity): ResourceLocation = id("textures/entity/beaker.png")
+    override fun getAnimationResource(animatable: BeakerBlockEntity): ResourceLocation = id("animations/beaker.animation.json")
     //?} else {
     /*override fun getModelResource(state: com.geckolib.renderer.base.GeoRenderState): Identifier =
         Identifier.fromNamespaceAndPath("sslab", "geo/beaker.geo.json")

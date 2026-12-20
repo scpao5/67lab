@@ -13,7 +13,7 @@ import software.bernie.geckolib.core.animatable.instance.InstancedAnimatableInst
 import software.bernie.geckolib.core.animation.AnimatableManager
 import software.bernie.geckolib.core.animation.AnimationController
 import software.bernie.geckolib.core.animation.RawAnimation
-import software.bernie.geckolib.core.object.PlayState
+import software.bernie.geckolib.core.`object`.PlayState
 *///?} elif <26.4 {
 import software.bernie.geckolib.animatable.GeoBlockEntity
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache
